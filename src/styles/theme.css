@@ -2,9 +2,9 @@
 
 :root {
   /* Background Colors */
-  --color-bg-primary: #07120A;
-  --color-bg-surface: #0D1F11;
-  --color-bg-elevated: #122618;
+  --color-bg-primary: #F7FAF6;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-elevated: #F1F7F0;
 
   /* Brand Colors */
   --color-brand-deep: #014D0B;
@@ -12,13 +12,13 @@
   --color-brand-glow: rgba(0, 200, 5, 0.2);
 
   /* Text Colors */
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: rgba(255, 255, 255, 0.65);
-  --color-text-muted: rgba(255, 255, 255, 0.40);
+  --color-text-primary: #17251A;
+  --color-text-secondary: #5B695D;
+  --color-text-muted: #718074;
 
   /* Border Colors */
-  --color-border-default: rgba(0, 200, 5, 0.12);
-  --color-border-active: rgba(0, 200, 5, 0.4);
+  --color-border-default: #E1EAE0;
+  --color-border-active: #A7D7A5;
 
   /* Semantic Colors */
   --color-success: #00C805;
@@ -62,8 +62,8 @@
   --text-caption: 11px;
 
   /* Shadows */
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
-  --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 4px 24px rgba(24, 60, 28, 0.08);
+  --shadow-elevated: 0 12px 40px rgba(24, 60, 28, 0.12);
   --shadow-glow: 0 0 20px rgba(0, 200, 5, 0.3);
 
   /* Transitions */
@@ -78,25 +78,25 @@
 
   /* Legacy Tailwind Variables */
   --font-size: 16px;
-  --background: #07120A;
-  --foreground: #ffffff;
-  --card: #0D1F11;
-  --card-foreground: #ffffff;
-  --popover: #0D1F11;
-  --popover-foreground: #ffffff;
+  --background: #F7FAF6;
+  --foreground: #17251A;
+  --card: #FFFFFF;
+  --card-foreground: #17251A;
+  --popover: #FFFFFF;
+  --popover-foreground: #17251A;
   --primary: #00C805;
-  --primary-foreground: #07120A;
-  --secondary: #0D1F11;
-  --secondary-foreground: #ffffff;
-  --muted: #1a2e1d;
-  --muted-foreground: #a0a0a0;
+  --primary-foreground: #102014;
+  --secondary: #F1F7F0;
+  --secondary-foreground: #17251A;
+  --muted: #EDF5EC;
+  --muted-foreground: #5B695D;
   --accent: #00C805;
-  --accent-foreground: #07120A;
+  --accent-foreground: #102014;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 200, 5, 0.15);
-  --input: rgba(1, 77, 11, 0.15);
-  --input-background: rgba(1, 77, 11, 0.25);
+  --border: #E1EAE0;
+  --input: #DCE8DC;
+  --input-background: #FFFFFF;
   --switch-background: #cbced4;
   --font-weight-medium: 500;
   --font-weight-normal: 400;

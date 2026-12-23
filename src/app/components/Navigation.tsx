@@ -1,116 +1,17 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
+const links = [{ id: 'how-it-works', label: 'How it works' }, { id: 'features', label: 'Features' }, { id: 'pricing', label: 'Pricing' }, { id: 'faq', label: 'FAQ' }];
+
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-    }
-  };
-
-  return (
-    <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-[#07120A]/80 backdrop-blur-md' : 'bg-transparent'
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="max-w-[1280px] mx-auto px-3 sm:px-6 h-[80px] flex items-center justify-between">
-        <div className="flex items-center">
-          <a href="/"><img
-            src="/logo-white.png"
-            alt="DILIVALY"
-            className="h-10 w-auto"
-          /></a>
-        </div>
-
-        <div className="hidden lg:flex items-center gap-8">
-          <button onClick={() => scrollToSection('how-it-works')} className="font-body text-white/75 hover:text-[#00C805] transition-colors cursor-pointer">
-            How It Works
-          </button>
-          <button onClick={() => scrollToSection('vendors')} className="font-body text-white/75 hover:text-[#00C805] transition-colors cursor-pointer">
-            For Vendors
-          </button>
-          <button onClick={() => scrollToSection('agents')} className="font-body text-white/75 hover:text-[#00C805] transition-colors cursor-pointer">
-            For Agents
-          </button>
-          <button onClick={() => scrollToSection('security')} className="font-body text-white/75 hover:text-[#00C805] transition-colors cursor-pointer">
-            Security
-          </button>
-          <button onClick={() => scrollToSection('faq')} className="font-body text-white/75 hover:text-[#00C805] transition-colors cursor-pointer">
-            FAQ
-          </button>
-        </div>
-
-        <div className="hidden md:flex items-center gap-4">
-          <a href="/">
-            <button className="font-body text-white/75 hover:text-white transition-colors px-4 py-2 cursor-pointer">
-            Log In
-          </button>
-          </a>
-          <a href="/">
-            <button className="font-body bg-[#00C805] text-[#07120A] px-6 py-2 rounded-full font-semibold hover:bg-[#00d906] transition-colors cursor-pointer">
-            Get Started
-          </button>
-          </a>
-        </div>
-
-        <button
-          className="md:hidden text-white"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {isMobileMenuOpen && (
-        <motion.div
-          className="md:hidden bg-[#07120A]/95 backdrop-blur-md border-t border-[#00C805]/20"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-        >
-          <div className="flex flex-col gap-4 p-6">
-            <button onClick={() => scrollToSection('how-it-works')} className="font-body text-white/75 text-left">
-              How It Works
-            </button>
-            <button onClick={() => scrollToSection('vendors')} className="font-body text-white/75 text-left">
-              For Vendors
-            </button>
-            <button onClick={() => scrollToSection('agents')} className="font-body text-white/75 text-left">
-              For Agents
-            </button>
-            <button onClick={() => scrollToSection('security')} className="font-body text-white/75 text-left">
-              Security
-            </button>
-            <button onClick={() => scrollToSection('faq')} className="font-body text-white/75 text-left">
-              FAQ
-            </button>
-            <div className="flex flex-col gap-2 pt-4 border-t border-[#00C805]/20">
-              <button className="font-body text-white/75 text-left">Log In</button>
-              <button className="font-body bg-[#00C805] text-[#07120A] px-6 py-2 rounded-full font-semibold">
-                Get Started
-              </button>
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </motion.nav>
-  );
+  const [open, setOpen] = useState(false);
+  return <nav className="fixed top-0 inset-x-0 z-50 bg-[#F7FAF6]/90 backdrop-blur-md border-b border-[#E7EEE6]">
+    <div className="max-w-[1180px] mx-auto px-5 h-[72px] flex items-center justify-between">
+      <a href="#top" aria-label="DILIVALY home"><img src="/Dilivaly-logo-2.png" alt="DILIVALY" className="h-9 w-auto" /></a>
+      <div className="hidden md:flex items-center gap-8">{links.map(link => <a key={link.id} href={`#${link.id}`} className="text-sm text-[#4D5D50] hover:text-[#008A05]">{link.label}</a>)}</div>
+      <a href="#pricing" className="hidden md:inline-flex bg-[#00C805] text-[#102014] px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-[#00b905]">Start free trial</a>
+      <button className="md:hidden text-[#203624] p-2" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+    </div>
+    {open && <div className="md:hidden border-t border-[#E7EEE6] bg-[#F7FAF6] p-5 flex flex-col gap-4">{links.map(link => <a key={link.id} href={`#${link.id}`} onClick={() => setOpen(false)} className="text-[#4D5D50]">{link.label}</a>)}<a href="#pricing" onClick={() => setOpen(false)} className="bg-[#00C805] text-center text-[#102014] px-5 py-3 rounded-full font-semibold">Start free trial</a></div>}
+  </nav>;
 }

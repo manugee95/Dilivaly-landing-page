@@ -1,102 +1,26 @@
 import { motion } from 'motion/react';
-import { Package, CheckCircle, Wallet } from 'lucide-react';
+import { ArrowRight, ChartNoAxesCombined, ClipboardList, Truck } from 'lucide-react';
 
 export function HeroSection() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 md:px-10 lg:px-10 pt-24 lg:pt-15 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-radial from-[#00C805]/20 via-transparent to-transparent opacity-50"></div>
-      <div className="absolute inset-0" style={{
-        backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(0, 200, 5, 0.1) 1px, transparent 0)',
-        backgroundSize: '40px 40px'
-      }}></div>
-
-      <div className="w-full mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-            Deliver.<br />
-            <span className="text-[#00C805]">Anywhere</span>.<br />
-            Securely.
-          </h1>
-
-          <p className="font-body text-white/65 text-lg mb-8 leading-relaxed">
-            Post a delivery request. Get competing quotes from verified agents. Pay through escrow. Only pay when delivery is fufilled.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 mb-6">
-            <a href="/">
-              <button className="font-body bg-[#00C805] text-[#07120A] px-8 py-4 rounded-full font-semibold text-lg hover:bg-[#00d906] transition-all hover:scale-105 cursor-pointer">
-              Start Delivering
-            </button>
-            </a>
-            <a href="/">
-              <button className="font-body border-2 border-[#00C805] text-[#00C805] px-8 py-4 rounded-full font-semibold text-lg hover:bg-[#00C805]/10 transition-all cursor-pointer">
-              Become an Agent
-            </button>
-            </a>
+    <section className="min-h-[760px] flex items-center px-6 md:px-10 pt-28 pb-16 relative overflow-hidden bg-[#F7FAF6]">
+      <div className="absolute -top-32 -right-24 w-[600px] h-[600px] rounded-full bg-[#00C805]/10 blur-3xl" />
+      <div className="max-w-[1180px] mx-auto w-full grid md:grid-cols-2 gap-12 items-center relative z-10">
+        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-[#142218] mb-6 leading-[1.06]">Sell Smarter,<br /><span className="text-[#00A805]">Manage Better,</span><br />Deliver Faster.</h1>
+          <p className="font-body text-[#536357] text-lg mb-8 leading-relaxed max-w-xl">Run your online business from one workspace: manage orders, products and customers, build checkout forms, see performance, and access a delivery marketplace.</p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <a href="#pricing" className="inline-flex justify-center items-center gap-2 font-body bg-[#00C805] text-[#102014] px-7 py-4 rounded-full font-semibold hover:bg-[#00b905] transition-colors">Start free trial <ArrowRight size={18} /></a>
+            <a href="#how-it-works" className="inline-flex justify-center items-center font-body border border-[#B9C9BA] text-[#203624] px-7 py-4 rounded-full font-semibold hover:bg-white transition-colors">Explore the workflow</a>
           </div>
-
-          {/* <p className="font-body text-white/40 text-sm">Free to join. No subscription fees.</p> */}
+          <p className="font-body text-[#637267] text-sm mt-5">7 days free on every plan · Payment required after the trial</p>
         </motion.div>
-
-        <motion.div
-          className="relative flex justify-center items-center"
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          <div className="relative w-full aspect-square">
-            <motion.div
-              className="relative md:absolute md:top-10 md:right-10 p-2 sm:p-4 rounded-2xl bg-[rgba(1,77,11,0.15)] backdrop-blur-xl border border-[#00C805]/20 shadow-2xl w-full max-w-[500px]"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-            >
-              {/* <div className="flex items-center gap-3">
-                <Package className="text-[#00C805]" size={24} />
-                <div>
-                  <p className="font-body text-white font-medium">New Quote Received</p>
-                  <p className="font-body text-[#00C805] font-bold">₦1,200</p>
-                </div>
-                <div className="w-2 h-2 bg-[#00C805] rounded-full animate-pulse ml-2"></div>
-              </div> */}
-              <img src="/screenshot-1.png" alt="SCREENSHOT" className="w-full h-auto object-contain rounded-2xl" />
-            </motion.div>
-
-            {/* <motion.div
-              className="absolute top-1/2 left-10 p-4 rounded-2xl bg-[rgba(1,77,11,0.15)] backdrop-blur-xl border border-[#00C805]/20 shadow-2xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-            >
-              <div className="flex items-center gap-3">
-                <CheckCircle className="text-[#00C805]" size={24} />
-                <div>
-                  <p className="font-body text-white font-medium">Delivery Confirmed</p>
-                  <p className="font-body text-white/65 text-sm">PIN Verified</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="absolute bottom-10 right-20 p-4 rounded-2xl bg-[rgba(1,77,11,0.15)] backdrop-blur-xl border border-[#00C805]/20 shadow-2xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1 }}
-            >
-              <div className="flex items-center gap-3">
-                <Wallet className="text-[#00C805]" size={24} />
-                <div>
-                  <p className="font-body text-white font-medium">Escrow Released</p>
-                  <p className="font-body text-[#00C805] font-bold">₦5,400</p>
-                </div>
-              </div>
-            </motion.div> */}
-
-            {/* <div className="absolute inset-0 bg-gradient-to-br from-[#00C805]/20 to-transparent rounded-3xl blur-3xl"></div> */}
+        <motion.div className="relative" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}>
+          <div className="rounded-[28px] bg-white border border-[#E1E9E1] shadow-[0_24px_80px_rgba(24,60,28,0.12)] p-5 sm:p-7">
+            <div className="flex justify-between items-center border-b border-[#EDF1ED] pb-5 mb-5"><div><p className="text-xs text-[#718074]">BUSINESS OVERVIEW</p><h2 className="text-xl font-semibold mt-1">Your operations</h2></div><span className="w-3 h-3 rounded-full bg-[#00C805]" /></div>
+            <div className="grid grid-cols-3 gap-3 mb-5">{[{ label: 'Orders', value: 'Manage' }, { label: 'Checkout', value: 'Create' }, { label: 'Insights', value: 'Review' }].map((item) => <div key={item.label} className="rounded-2xl bg-[#F5F9F4] p-3 sm:p-4"><p className="text-xs text-[#718074]">{item.label}</p><p className="font-semibold mt-2 text-sm sm:text-base">{item.value}</p></div>)}</div>
+            <div className="rounded-2xl bg-[#F5F9F4] p-4 sm:p-5"><div className="flex justify-between mb-5"><div><p className="text-sm font-semibold">Order activity</p><p className="text-xs text-[#718074] mt-1">A clearer view of your business</p></div><ChartNoAxesCombined className="text-[#00A805]" /></div><div className="flex items-end gap-2 h-24">{[40,58,46,75,55,88,68,95,72,84,60,100].map((h,i)=><div key={i} className="flex-1 rounded-t bg-[#00C805]/70" style={{height:`${h}%`}} />)}</div></div>
+            <div className="flex flex-wrap gap-2 mt-4"><span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7E9] px-3 py-2 text-xs text-[#276D2B]"><ClipboardList size={14}/> CRM workspace</span><span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7E9] px-3 py-2 text-xs text-[#276D2B]"><Truck size={14}/> Delivery marketplace</span></div>
           </div>
         </motion.div>
       </div>
