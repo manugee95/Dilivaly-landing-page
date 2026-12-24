@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Check } from 'lucide-react';
 
 const plans = [
-  { name: 'Starter', monthly: '₦8,500', yearly: '₦60,000', integrations: '1 website integration', forms: '5 forms', orders: '100 order submissions', support: '24/7 support' },
-  { name: 'Professional', monthly: '₦14,500', yearly: '₦100,000', integrations: '5 website integrations', forms: '25 forms', orders: '1,000 order submissions', support: '24/7 support', popular: true },
-  { name: 'Premium', monthly: '₦19,500', yearly: '₦150,000', integrations: '10 website integrations', forms: 'Unlimited forms', orders: 'Unlimited order submissions', support: '24/7 high-priority support' },
+  { name: 'Starter', monthly: '₦7,000', yearly: '₦45,000', integrations: '1 website integration', forms: '5 checkout forms', orders: '100 order submissions', support: '24/7 support' },
+  { name: 'Professional', monthly: '₦12,500', yearly: '₦85,000', integrations: '5 website integrations', forms: '25 checkout forms', orders: '1,000 order submissions', support: '24/7 support', popular: true },
+  { name: 'Premium', monthly: '₦17,500', yearly: '₦120,000', integrations: '10 website integrations', forms: 'Unlimited checkout forms', orders: 'Unlimited order submissions', support: '24/7 high-priority support' },
 ];
 
 export function Pricing() {
