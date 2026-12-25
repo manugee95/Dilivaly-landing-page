@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/become-an-agent",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/become-an-agent/",
+      "destination": "/index.html"
+    }
+  ]
+}
